@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alex Carter — Web3 Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── TOKENS ────────────────────────────────── */
+    :root {
+      --bg:        #09090B;
+      --surface:   #111113;
+      --card:      #18181B;
+      --border:    #27272A;
+      --border2:   #3F3F46;
+      --gold:      #C9A84C;
+      --gold2:     #E8C875;
+      --txt:       #FAFAFA;
+      --txt2:      #A1A1AA;
+      --txt3:      #52525B;
+      --green:     #22C55E;
+      --display:   'DM Serif Display', serif;
+      --body:      'DM Sans', sans-serif;
+      --mono:      'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE + GRID BG ───────────────────────── */
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0; opacity:0.5;
+    }
+
+    /* ─── SCROLLBAR ─────────────────────────────── */
+    ::-webkit-scrollbar { width:4px; }
+    ::-webkit-scrollbar-track { background:var(--bg); }
+    ::-webkit-scrollbar-thumb { background:var(--border2); border-radius:4px; }
+
+    /* ─── NAV ───────────────────────────────────── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      padding:0 clamp(20px, 5vw, 80px);
+      height:68px;
+      display:flex; align-items:center; justify-content:space-between;
+      background:rgba(9,9,11,0.8);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo {
+      font-family:var(--display);
+      font-size:1.15rem;
+      letter-spacing:0.01em;
+    }
+    .nav-logo span { color:var(--gold); }
+    .nav-links {
+      display:flex; gap:32px; list-style:none;
+    }
+    .nav-links a {
+      font-size:0.82rem; font-weight:500;
+      color:var(--txt2); text-decoration:none;
+      letter-spacing:0.06em; text-transform:uppercase;
+      transition:color 0.2s;
+    }
+    .nav-links a:hover { color:var(--txt); }
+    .nav-cta {
+      padding:9px 22px;
+      border:1px solid var(--gold);
+      border-radius:4px;
+      color:var(--gold) !important;
+      font-size:0.78rem !important;
+      letter-spacing:0.08em !important;
+      transition:all 0.2s !important;
+    }
+    .nav-cta:hover { background:var(--gold) !important; color:var(--bg) !important; }
+
+    /* hamburger */
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+    .hamburger span { width:22px; height:2px; background:var(--txt2); border-radius:2px; transition:all 0.3s; }
+    .mobile-menu {
+      display:none; position:fixed; inset:68px 0 0;
+      background:rgba(9,9,11,0.97);
+      backdrop-filter:blur(20px);
+      z-index:99; flex-direction:column;
+      align-items:center; justify-content:center; gap:32px;
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      font-size:1.4rem; font-family:var(--display);
+      color:var(--txt); text-decoration:none;
+      transition:color 0.2s;
+    }
+    .mobile-menu a:hover { color:var(--gold); }
+
+    @media(max-width:768px){
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+    }
+
+    /* ─── SECTION WRAPPER ───────────────────────── */
+    section { position:relative; z-index:1; }
+    .container { max-width:1100px; margin:0 auto; padding:0 clamp(20px,5vw,80px); }
+
+    /* ─── SECTION LABEL ─────────────────────────── */
+    .section-label {
+      font-family:var(--mono);
+      font-size:0.68rem;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      color:var(--gold);
+      margin-bottom:12px;
+    }
+    .section-title {
+      font-family:var(--display);
+      font-size:clamp(2rem, 4vw, 3rem);
+      line-height:1.1;
+      letter-spacing:-0.02em;
+      margin-bottom:16px;
+    }
+    .section-sub {
+      color:var(--txt2);
+      font-size:1rem;
+      max-width:520px;
+      line-height:1.7;
+      margin-bottom:56px;
+    }
+
+    /* ─── DIVIDER ───────────────────────────────── */
+    .divider {
+      width:48px; height:2px;
+      background:linear-gradient(90deg, var(--gold), transparent);
+      margin:16px 0 24px;
+    }
+
+    /* ─── HERO ──────────────────────────────────── */
+    #hero {
+      min-height:100vh;
+      display:flex; align-items:center;
+      padding-top:68px;
+      overflow:hidden;
+    }
+    .hero-inner {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:80px;
+      align-items:center;
+      width:100%;
+    }
+    .hero-tag {
+      display:inline-flex; align-items:center; gap:8px;
+      font-family:var(--mono);
+      font-size:0.72rem;
+      color:var(--gold);
+      letter-spacing:0.1em;
+      border:1px solid rgba(201,168,76,0.25);
+      padding:6px 14px;
+      border-radius:2px;
+      margin-bottom:24px;
+      background:rgba(201,168,76,0.06);
+    }
+    .hero-tag::before { content:'●'; font-size:0.5rem; animation:pulse 2s infinite; }
+    .hero-h1 {
+      font-family:var(--display);
+      font-size:clamp(2.4rem, 5vw, 4rem);
+      line-height:1.05;
+      letter-spacing:-0.03em;
+      margin-bottom:20px;
+    }
+    .hero-h1 em { font-style:italic; color:var(--gold); }
+    .hero-desc {
+      color:var(--txt2);
+      font-size:1.05rem;
+      line-height:1.75;
+      margin-bottom:40px;
+      max-width:480px;
+    }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-primary {
+      padding:14px 32px;
+      background:var(--gold);
+      color:var(--bg);
+      border:none; border-radius:4px;
+      font-family:var(--body);
+      font-size:0.88rem;
+      font-weight:600;
+      cursor:pointer;
+      letter-spacing:0.04em;
+      text-decoration:none;
+      transition:all 0.2s;
+    }
+    .btn-primary:hover { background:var(--gold2); transform:translateY(-2px); }
+    .btn-outline {
+      padding:14px 32px;
+      background:none;
+      color:var(--txt);
+      border:1px solid var(--border2);
+      border-radius:4px;
+      font-family:var(--body);
+      font-size:0.88rem;
+      font-weight:500;
+      cursor:pointer;
+      letter-spacing:0.04em;
+      text-decoration:none;
+      transition:all 0.2s;
+    }
+    .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* hero right */
+    .hero-visual {
+      position:relative;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .hero-card-main {
+      width:100%; max-width:360px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:28px;
+      position:relative;
+      animation:floatY 4s ease-in-out infinite;
+    }
+    .hero-card-main::before {
+      content:'';
+      position:absolute; top:-1px; left:20px; right:20px; height:2px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hc-avatar {
+      width:64px; height:64px; border-radius:50%;
+      background:linear-gradient(135deg, var(--gold), var(--gold2));
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.6rem;
+      margin-bottom:16px;
+    }
+    .hc-name { font-family:var(--display); font-size:1.2rem; margin-bottom:4px; }
+    .hc-role { font-size:0.8rem; color:var(--gold); font-family:var(--mono); letter-spacing:0.06em; margin-bottom:20px; }
+    .hc-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+    .hc-stat { text-align:center; }
+    .hc-stat .val { font-family:var(--display); font-size:1.4rem; color:var(--txt); }
+    .hc-stat .lbl { font-size:0.68rem; color:var(--txt3); letter-spacing:0.04em; }
+    .hc-divider { height:1px; background:var(--border); margin:16px 0; }
+    .hc-chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .hc-chip {
+      padding:4px 10px; border-radius:2px;
+      background:rgba(201,168,76,0.08);
+      border:1px solid rgba(201,168,76,0.2);
+      font-size:0.7rem; color:var(--gold);
+      font-family:var(--mono);
+    }
+
+    .hero-badge {
+      position:absolute; bottom:-20px; left:-20px;
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:12px 16px;
+      display:flex; align-items:center; gap:10px;
+      animation:floatY 4s ease-in-out 1s infinite;
+      box-shadow:0 8px 32px rgba(0,0,0,0.4);
+    }
+    .hero-badge-icon { font-size:1.4rem; }
+    .hero-badge-text .top { font-size:0.78rem; font-weight:600; }
+    .hero-badge-text .bot { font-size:0.68rem; color:var(--txt2); }
+
+    /* hero stats row */
+    .hero-stats {
+      margin-top:48px;
+      display:flex; gap:40px;
+      padding-top:32px;
+      border-top:1px solid var(--border);
+      flex-wrap:wrap;
+    }
+    .hero-stat .num {
+      font-family:var(--display);
+      font-size:2rem;
+      color:var(--gold);
+      line-height:1;
+    }
+    .hero-stat .desc {
+      font-size:0.8rem;
+      color:var(--txt2);
+      margin-top:4px;
+    }
+
+    @media(max-width:900px){
+      .hero-inner { grid-template-columns:1fr; gap:48px; }
+      .hero-visual { display:none; }
+    }
+
+    /* ─── ABOUT ─────────────────────────────────── */
+    #about { padding:120px 0; }
+    .about-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:80px;
+      align-items:center;
+    }
+    .about-img-wrap {
+      position:relative;
+    }
+    .about-img-box {
+      width:100%; aspect-ratio:4/5;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:8px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:5rem;
+      position:relative;
+      overflow:hidden;
+    }
+    .about-img-box::after {
+      content:'';
+      position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(201,168,76,0.08), transparent 60%);
+    }
+    .about-corner {
+      position:absolute;
+      width:80px; height:80px;
+      border-color:var(--gold);
+      border-style:solid;
+    }
+    .about-corner.tl { top:-12px; left:-12px; border-width:2px 0 0 2px; }
+    .about-corner.br { bottom:-12px; right:-12px; border-width:0 2px 2px 0; }
+    .about-exp-badge {
+      position:absolute; bottom:24px; right:-24px;
+      background:var(--gold);
+      color:var(--bg);
+      padding:16px 20px;
+      border-radius:6px;
+      text-align:center;
+      font-weight:700;
+    }
+    .about-exp-badge .num { font-family:var(--display); font-size:2rem; line-height:1; }
+    .about-exp-badge .lbl { font-size:0.72rem; letter-spacing:0.04em; }
+
+    .about-text p { color:var(--txt2); line-height:1.8; margin-bottom:20px; }
+    .about-list { list-style:none; margin:24px 0; display:flex; flex-direction:column; gap:10px; }
+    .about-list li {
+      display:flex; align-items:center; gap:10px;
+      font-size:0.88rem; color:var(--txt2);
+    }
+    .about-list li::before {
+      content:'◆';
+      font-size:0.5rem;
+      color:var(--gold);
+      flex-shrink:0;
+    }
+
+    @media(max-width:768px){
+      .about-grid { grid-template-columns:1fr; }
+      .about-img-wrap { display:none; }
+      .about-exp-badge { display:none; }
+    }
+
+    /* ─── SKILLS ─────────────────────────────────── */
+    #skills { padding:120px 0; background:var(--surface); }
+    .skills-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+      gap:20px;
+    }
+    .skill-card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:28px;
+      transition:border-color 0.2s, transform 0.2s;
+      cursor:default;
+    }
+    .skill-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+    .skill-icon {
+      width:44px; height:44px;
+      background:rgba(201,168,76,0.1);
+      border:1px solid rgba(201,168,76,0.2);
+      border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem;
+      margin-bottom:18px;
+    }
+    .skill-card h4 {
+      font-family:var(--display);
+      font-size:1.05rem;
+      margin-bottom:10px;
+    }
+    .skill-card p { font-size:0.82rem; color:var(--txt2); line-height:1.6; margin-bottom:16px; }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .skill-tag {
+      padding:3px 10px;
+      border-radius:2px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      font-size:0.68rem;
+      font-family:var(--mono);
+      color:var(--txt2);
+      letter-spacing:0.04em;
+    }
+
+    /* ─── PROJECTS ───────────────────────────────── */
+    #projects { padding:120px 0; }
+    .projects-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+      gap:24px;
+    }
+    .project-card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:8px;
+      overflow:hidden;
+      transition:border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+    .project-thumb {
+      height:180px;
+      background:var(--surface);
+      display:flex; align-items:center; justify-content:center;
+      font-size:3rem;
+      border-bottom:1px solid var(--border);
+      position:relative;
+      overflow:hidden;
+    }
+    .project-thumb::before {
+      content:'';
+      position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
+    }
+    .project-body { padding:24px; }
+    .project-type {
+      font-family:var(--mono);
+      font-size:0.65rem;
+      color:var(--gold);
+      letter-spacing:0.1em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    .project-title {
+      font-family:var(--display);
+      font-size:1.2rem;
+      margin-bottom:10px;
+    }
+    .project-desc {
+      font-size:0.82rem;
+      color:var(--txt2);
+      line-height:1.6;
+      margin-bottom:20px;
+    }
+    .project-footer {
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .project-tags { display:flex; gap:6px; flex-wrap:wrap; }
+    .project-tag {
+      padding:3px 9px; border-radius:2px;
+      background:rgba(201,168,76,0.08);
+      border:1px solid rgba(201,168,76,0.15);
+      font-size:0.65rem; font-family:var(--mono);
+      color:var(--gold);
+    }
+    .project-link {
+      font-size:0.78rem; color:var(--txt2);
+      text-decoration:none;
+      display:flex; align-items:center; gap:4px;
+      transition:color 0.2s;
+    }
+    .project-link:hover { color:var(--gold); }
+    .featured-badge {
+      position:absolute; top:12px; right:12px;
+      background:var(--gold);
+      color:var(--bg);
+      font-size:0.62rem; font-weight:700;
+      letter-spacing:0.08em;
+      padding:3px 8px;
+      border-radius:2px;
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────── */
+    #testimonials { padding:120px 0; background:var(--surface); }
+    .testimonials-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+      gap:24px;
+    }
+    .testimonial-card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:28px;
+      position:relative;
+    }
+    .testimonial-card::before {
+      content:'"';
+      position:absolute; top:20px; right:24px;
+      font-family:var(--display);
+      font-size:4rem;
+      color:var(--gold);
+      opacity:0.15;
+      line-height:1;
+    }
+    .test-stars { color:var(--gold); font-size:0.85rem; margin-bottom:16px; letter-spacing:2px; }
+    .test-quote {
+      font-size:0.9rem;
+      color:var(--txt2);
+      line-height:1.75;
+      margin-bottom:24px;
+      font-style:italic;
+    }
+    .test-author {
+      display:flex; align-items:center; gap:12px;
+      padding-top:16px;
+      border-top:1px solid var(--border);
+    }
+    .test-avatar {
+      width:40px; height:40px; border-radius:50%;
+      background:linear-gradient(135deg, var(--gold), var(--gold2));
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; flex-shrink:0;
+    }
+    .test-name { font-weight:600; font-size:0.88rem; }
+    .test-role { font-size:0.75rem; color:var(--txt3); margin-top:1px; }
+
+    /* ─── CONTACT ────────────────────────────────── */
+    #contact { padding:120px 0; }
+    .contact-inner {
+      display:grid;
+      grid-template-columns:1fr 1.4fr;
+      gap:80px;
+    }
+    .contact-left h2 { font-family:var(--display); font-size:clamp(1.8rem,3vw,2.6rem); line-height:1.1; margin-bottom:16px; }
+    .contact-left p { color:var(--txt2); line-height:1.75; margin-bottom:32px; }
+    .contact-item {
+      display:flex; align-items:center; gap:14px;
+      margin-bottom:20px;
+    }
+    .contact-icon {
+      width:40px; height:40px;
+      background:rgba(201,168,76,0.08);
+      border:1px solid rgba(201,168,76,0.2);
+      border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem; flex-shrink:0;
+    }
+    .contact-item .lbl { font-size:0.72rem; color:var(--txt3); letter-spacing:0.06em; text-transform:uppercase; font-family:var(--mono); }
+    .contact-item .val { font-size:0.88rem; color:var(--txt); margin-top:2px; }
+    .socials { display:flex; gap:10px; margin-top:32px; }
+    .social-btn {
+      width:40px; height:40px;
+      border:1px solid var(--border);
+      border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem;
+      text-decoration:none;
+      transition:all 0.2s;
+      cursor:pointer; background:none;
+    }
+    .social-btn:hover { border-color:var(--gold); transform:translateY(-2px); }
+
+    /* FORM */
+    .contact-form { display:flex; flex-direction:column; gap:16px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-group { display:flex; flex-direction:column; gap:6px; }
+    .form-group label {
+      font-size:0.72rem; font-family:var(--mono);
+      letter-spacing:0.08em; text-transform:uppercase; color:var(--txt2);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:4px;
+      padding:12px 16px;
+      color:var(--txt);
+      font-family:var(--body);
+      font-size:0.88rem;
+      outline:none;
+      transition:border-color 0.2s;
+      resize:none;
+      -webkit-appearance:none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color:var(--gold); }
+    .form-group textarea { height:120px; }
+    .form-submit {
+      padding:14px 32px;
+      background:var(--gold);
+      color:var(--bg);
+      border:none; border-radius:4px;
+      font-family:var(--body);
+      font-size:0.88rem; font-weight:600;
+      cursor:pointer; letter-spacing:0.04em;
+      transition:all 0.2s;
+      align-self:flex-start;
+    }
+    .form-submit:hover { background:var(--gold2); transform:translateY(-2px); }
+    .form-success {
+      padding:16px; border-radius:6px;
+      background:rgba(34,197,94,0.08);
+      border:1px solid rgba(34,197,94,0.25);
+      color:#86EFAC;
+      font-size:0.85rem;
+      display:none;
+    }
+    .form-success.show { display:block; }
+
+    @media(max-width:768px){
+      .contact-inner { grid-template-columns:1fr; gap:48px; }
+      .form-row { grid-template-columns:1fr; }
+    }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      border-top:1px solid var(--border);
+      padding:32px clamp(20px,5vw,80px);
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:16px;
+    }
+    .footer-logo { font-family:var(--display); font-size:1rem; }
+    .footer-logo span { color:var(--gold); }
+    footer p { font-size:0.75rem; color:var(--txt3); font-family:var(--mono); }
+    .footer-back {
+      font-size:0.75rem; color:var(--txt3); font-family:var(--mono);
+      text-decoration:none; transition:color 0.2s;
+    }
+    .footer-back:hover { color:var(--gold); }
+
+    /* ─── ANIMATIONS ─────────────────────────────── */
+    @keyframes floatY {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-12px); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; }
+      50% { opacity:0.3; }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; }
+      to   { opacity:1; }
+    }
+
+    .reveal {
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Hero animation */
+    .hero-tag  { animation:fadeUp 0.5s 0.1s both; }
+    .hero-h1   { animation:fadeUp 0.5s 0.2s both; }
+    .hero-desc { animation:fadeUp 0.5s 0.3s both; }
+    .hero-btns { animation:fadeUp 0.5s 0.4s both; }
+    .hero-stats{ animation:fadeUp 0.5s 0.5s both; }
+    .hero-visual { animation:fadeIn 0.8s 0.4s both; }
+
+    /* ─── ACTIVE NAV ─────────────────────────────── */
+    .nav-links a.nav-active { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Alex<span>.</span>Carter</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about"         onclick="toggleMenu()">About</a>
+  <a href="#skills"        onclick="toggleMenu()">Skills</a>
+  <a href="#projects"      onclick="toggleMenu()">Projects</a>
+  <a href="#testimonials"  onclick="toggleMenu()">Testimonials</a>
+  <a href="#contact"       onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-tag">Available for Consulting</div>
+        <h1 class="hero-h1">
+          Building the<br>
+          <em>Decentralised</em><br>
+          Future of Web3
+        </h1>
+        <p class="hero-desc">
+          Web3 strategist, blockchain architect, and DeFi consultant helping
+          founders, DAOs, and enterprises launch, scale, and secure on-chain products.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="#contact"  class="btn-outline">Get In Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">7+</div>
+            <div class="desc">Years in Web3</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">$2B+</div>
+            <div class="desc">TVL Advised</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">40+</div>
+            <div class="desc">Protocols Launched</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="hc-avatar">🔐</div>
+          <div class="hc-name">Alex Carter</div>
+          <div class="hc-role">// Web3 Strategist</div>
+          <div class="hc-stats">
+            <div class="hc-stat"><div class="val">40+</div><div class="lbl">Projects</div></div>
+            <div class="hc-stat"><div class="val">7yr</div><div class="lbl">Exp.</div></div>
+            <div class="hc-stat"><div class="val">98%</div><div class="lbl">Success</div></div>
+          </div>
+          <div class="hc-divider"></div>
+          <div class="hc-chips">
+            <span class="hc-chip">DeFi</span>
+            <span class="hc-chip">NFT</span>
+            <span class="hc-chip">DAO</span>
+            <span class="hc-chip">Smart Contracts</span>
+            <span class="hc-chip">Tokenomics</span>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-icon">🏆</div>
+          <div class="hero-badge-text">
+            <div class="top">Top 1% Web3 Expert</div>
+            <div class="bot">Verified by Chainlink</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-box">🧠</div>
+        <div class="about-corner tl"></div>
+        <div class="about-corner br"></div>
+        <div class="about-exp-badge">
+          <div class="num">7+</div>
+          <div class="lbl">Years Exp.</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">The Web3 strategist brands trust</h2>
+        <div class="divider"></div>
+        <p>
+          I'm Alex Carter — a full-spectrum Web3 professional with over 7 years of deep,
+          hands-on experience across DeFi, NFTs, DAOs, and blockchain infrastructure.
+          I've consulted for protocols ranging from early-stage startups to publicly listed
+          companies managing billions in on-chain assets.
+        </p>
+        <p>
+          My approach is equal parts technical and strategic. I don't just understand smart
+          contracts — I understand the markets, communities, and narratives that make or break
+          Web3 products.
+        </p>
+        <ul class="about-list">
+          <li>Tokenomics design and economic modelling</li>
+          <li>Smart contract auditing and security advisory</li>
+          <li>DAO governance frameworks and community strategy</li>
+          <li>DeFi protocol architecture and liquidity engineering</li>
+          <li>Go-to-market strategy for Web3 launches</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="margin-top:8px;display:inline-block;">Work With Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─────────────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Expertise</div>
+      <h2 class="section-title">What I bring to the table</h2>
+      <p class="section-sub">
+        A rare combination of technical depth and strategic thinking, built through years of
+        working across every layer of the Web3 stack.
+      </p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">⛓️</div>
+        <h4>Blockchain Architecture</h4>
+        <p>Designing scalable, secure on-chain systems for DeFi, NFTs, and enterprise use cases across multiple chains.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Ethereum</span>
+          <span class="skill-tag">Solana</span>
+          <span class="skill-tag">Layer 2</span>
+          <span class="skill-tag">Cross-chain</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📜</div>
+        <h4>Smart Contract Development</h4>
+        <p>Writing and auditing production-grade smart contracts with a focus on security, gas optimisation, and upgradeability.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Solidity</span>
+          <span class="skill-tag">Rust</span>
+          <span class="skill-tag">Hardhat</span>
+          <span class="skill-tag">Foundry</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🏦</div>
+        <h4>DeFi Protocol Design</h4>
+        <p>Architecting AMMs, lending markets, yield strategies, and liquidity mechanisms for sustainable DeFi ecosystems.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Uniswap V3</span>
+          <span class="skill-tag">Aave</span>
+          <span class="skill-tag">Curve</span>
+          <span class="skill-tag">Tokenomics</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🗳️</div>
+        <h4>DAO & Governance</h4>
+        <p>Designing governance frameworks, voting mechanisms, and contributor incentive structures for decentralised communities.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Compound</span>
+          <span class="skill-tag">Snapshot</span>
+          <span class="skill-tag">Tally</span>
+          <span class="skill-tag">Multisig</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🛡️</div>
+        <h4>Security & Auditing</h4>
+        <p>Identifying and mitigating vulnerabilities in smart contracts and protocol logic before they cost millions.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Slither</span>
+          <span class="skill-tag">Echidna</span>
+          <span class="skill-tag">MythX</span>
+          <span class="skill-tag">Formal Verification</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🚀</div>
+        <h4>Go-to-Market Strategy</h4>
+        <p>Launch playbooks, community-building, tokenomics narratives, and growth frameworks tailored for Web3 audiences.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">IDO/TGE</span>
+          <span class="skill-tag">Community</span>
+          <span class="skill-tag">Whitepaper</span>
+          <span class="skill-tag">Partnerships</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ───────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Projects & protocols</h2>
+      <p class="section-sub">
+        A selection of Web3 projects I've architected, advised, or built — from DeFi protocols
+        to enterprise blockchain solutions.
+      </p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-thumb">
+          🏦
+          <div class="featured-badge">FEATURED</div>
+        </div>
+        <div class="project-body">
+          <div class="project-type">DeFi Protocol</div>
+          <div class="project-title">VaultX — Yield Aggregator</div>
+          <p class="project-desc">Multi-chain yield aggregator managing $180M TVL across 12 strategies. Designed tokenomics, smart contract architecture, and governance model.</p>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="project-tag">Solidity</span>
+              <span class="project-tag">DeFi</span>
+              <span class="project-tag">Arbitrum</span>
+            </div>
+            <a href="#" class="project-link">View ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">🗳️</div>
+        <div class="project-body">
+          <div class="project-type">DAO Infrastructure</div>
+          <div class="project-title">Nexus DAO Framework</div>
+          <p class="project-desc">End-to-end governance framework for a 28,000-member DAO. On-chain voting, treasury management, and contributor reward system.</p>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="project-tag">Governance</span>
+              <span class="project-tag">Gnosis</span>
+              <span class="project-tag">Snapshot</span>
+            </div>
+            <a href="#" class="project-link">View ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">🖼️</div>
+        <div class="project-body">
+          <div class="project-type">NFT Infrastructure</div>
+          <div class="project-title">ChainCanvas — NFT Platform</div>
+          <p class="project-desc">Gas-optimised ERC-721A marketplace with royalty enforcement, lazy minting, and cross-chain bridging for 60K+ assets.</p>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="project-tag">ERC-721A</span>
+              <span class="project-tag">OpenSea</span>
+              <span class="project-tag">Polygon</span>
+            </div>
+            <a href="#" class="project-link">View ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">🔐</div>
+        <div class="project-body">
+          <div class="project-type">Security Advisory</div>
+          <div class="project-title">SafeAudit — Protocol Security</div>
+          <p class="project-desc">Comprehensive security audit and economic attack-vector analysis for a lending protocol, preventing $40M in potential exploit losses.</p>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="project-tag">Auditing</span>
+              <span class="project-tag">DeFi</span>
+              <span class="project-tag">Formal Verification</span>
+            </div>
+            <a href="#" class="project-link">View ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">🌉</div>
+        <div class="project-body">
+          <div class="project-type">Cross-chain Infrastructure</div>
+          <div class="project-title">BridgeOS — Omnichain Router</div>
+          <p class="project-desc">Trustless cross-chain asset bridge using LayerZero and CCIP, supporting 8 EVM chains with sub-90-second finality.</p>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="project-tag">LayerZero</span>
+              <span class="project-tag">CCIP</span>
+              <span class="project-tag">Cross-chain</span>
+            </div>
+            <a href="#" class="project-link">View ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">📊</div>
+        <div class="project-body">
+          <div class="project-type">Enterprise Blockchain</div>
+          <div class="project-title">TradeChain — Supply Chain</div>
+          <p class="project-desc">Private Ethereum network for enterprise supply-chain provenance, used by 3 Fortune 500 companies to track $1.2B in goods annually.</p>
+          <div class="project-footer">
+            <div class="project-tags">
+              <span class="project-tag">Enterprise</span>
+              <span class="project-tag">Hyperledger</span>
+              <span class="project-tag">PoA</span>
+            </div>
+            <a href="#" class="project-link">View ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ───────────────────────────────── -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">What clients say</h2>
+      <p class="section-sub">Feedback from founders, CTOs, and partners I've worked with across the Web3 ecosystem.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">Alex redesigned our entire tokenomics model 3 months before launch. The result was a sustainable emission schedule that held price through a bear market when 90% of competitors collapsed. Invaluable.</p>
+        <div class="test-author">
+          <div class="test-avatar">👤</div>
+          <div>
+            <div class="test-name">Marcus Reid</div>
+            <div class="test-role">CEO, VaultX Protocol</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">The security audit Alex delivered was more thorough than any Big 4 firm we'd used before. Found a critical reentrancy vector that would have cost us everything. Worth 100x the fee.</p>
+        <div class="test-author">
+          <div class="test-avatar">👤</div>
+          <div>
+            <div class="test-name">Priya Nair</div>
+            <div class="test-role">CTO, LendBridge Finance</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">We went from concept to mainnet in 11 weeks with Alex's help. His understanding of both the technical and community layers of Web3 is unmatched. Our DAO now has 28K active members.</p>
+        <div class="test-author">
+          <div class="test-avatar">👤</div>
+          <div>
+            <div class="test-name">Daniel Osei</div>
+            <div class="test-role">Founder, Nexus DAO</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="section-label">Contact</div>
+        <h2>Let's build something significant</h2>
+        <div class="divider"></div>
+        <p>Whether you're launching a protocol, need a smart contract audit, or want to restructure your tokenomics — I'm available for select consulting engagements.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="lbl">Email</div>
+            <div class="val">alex@carterweb3.io</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="lbl">Location</div>
+            <div class="val">Remote — Global</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏱️</div>
+          <div>
+            <div class="lbl">Response Time</div>
+            <div class="val">Within 24 hours</div>
+          </div>
+        </div>
+        <div class="socials">
+          <button class="social-btn" title="Twitter">𝕏</button>
+          <button class="social-btn" title="LinkedIn">in</button>
+          <button class="social-btn" title="GitHub">⌥</button>
+          <button class="social-btn" title="Telegram">✈</button>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" required/>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Doe" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Project Type</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>DeFi Protocol Design</option>
+              <option>Smart Contract Audit</option>
+              <option>Tokenomics Consulting</option>
+              <option>DAO Governance</option>
+              <option>Go-to-Market Strategy</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Budget Range</label>
+            <select>
+              <option value="">Select budget...</option>
+              <option>$5K – $15K</option>
+              <option>$15K – $50K</option>
+              <option>$50K – $150K</option>
+              <option>$150K+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell Me About Your Project</label>
+            <textarea placeholder="Describe your project, goals, and timeline..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message →</button>
+          <div class="form-success" id="formSuccess">
+            ✅ Message sent! I'll get back to you within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Alex<span>.</span>Carter</div>
+  <p>© 2025 Alex Carter. All rights reserved.</p>
+  <a href="#hero" class="footer-back">↑ Back to top</a>
+</footer>
+
+<script>
+/* ── MOBILE MENU ── */
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+/* ── SCROLL REVEAL ── */
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+reveals.forEach(r=>observer.observe(r));
+
+/* ── ACTIVE NAV ── */
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-100) current=s.id;
+  });
+  navLinks.forEach(a=>{
+    a.classList.toggle('nav-active', a.getAttribute('href')==='#'+current);
+  });
+},{ passive:true });
+
+/* ── FORM ── */
+function submitForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Sending...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('formSuccess').classList.add('show');
+    btn.textContent='Send Message →';
+    btn.disabled=false;
+    e.target.reset();
+  },1200);
+}
+
+/* ── COUNTER ANIMATION ── */
+function animateCounters(){
+  document.querySelectorAll('.hero-stat .num').forEach(el=>{
+    const text=el.textContent;
+    const num=parseFloat(text.replace(/[^0-9.]/g,''));
+    const suffix=text.replace(/[0-9.]/g,'');
+    if(isNaN(num))return;
+    let cur=0;
+    const step=num/50;
+    const t=setInterval(()=>{
+      cur=Math.min(cur+step,num);
+      el.textContent=(num>=1000?cur.toFixed(0):cur%1===0?Math.round(cur):cur.toFixed(1))+suffix;
+      if(cur>=num)clearInterval(t);
+    },30);
+  });
+}
+setTimeout(animateCounters,600);
+</script>
+</body>
+</html>
